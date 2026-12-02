@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЛюдиПой: Маршрут перестроен | Космическое шоу-мюзикл</title>
+  <meta name="description" content="Космическое шоу-мюзикл «ЛюдиПой: Маршрут перестроен». 17 января, 18:00, Москва. Вход бесплатный, регистрация обязательна. 6+">
+
+  <!-- Шрифты Google Fonts с поддержкой кириллицы: Oswald (афиши), PT Mono (штампы и билеты), PT Sans (основной текст) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=PT+Mono&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS для адаптивной вёрстки -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wine: '#2b0e10',
+            wineLight: '#381316',
+            paper: '#f3ebd8',
+            kraft: '#e5d8bf',
+            ink: '#1c1411',
+            stamp: '#c4242b',
+            ochre: '#d6993a',
+            planetWar: '#b82924',
+            planetJoy: '#c9881e',
+            planetLove: '#a84457',
+            planetDespair: '#3d586e'
+          },
+          fontFamily: {
+            poster: ['Oswald', 'sans-serif'],
+            mono: ['"PT Mono"', 'monospace'],
+            sans: ['"PT Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-wine: #2b0e10;
+      --bg-wine-light: #381316;
+      --paper: #f3ebd8;
+      --kraft: #e5d8bf;
+      --ink: #1c1411;
+      --stamp: #c4242b;
+      --ochre: #d6993a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-wine);
+      background-image: radial-gradient(circle at 50% 0%, #381316 0%, #2b0e10 75%);
+      color: var(--ink);
+      font-family: 'PT Sans', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Текстура типографского зерна */
+    .paper-grain {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.05;
+    }
+
+    /* Кремовый лист бумаги с тонкой разлиновкой */
+    .sheet-paper {
+      background-color: var(--paper);
+      background-image: repeating-linear-gradient(
+        0deg,
+        rgba(28, 20, 17, 0.032) 0px,
+        rgba(28, 20, 17, 0.032) 1px,
+        transparent 1px,
+        transparent 28px
+      );
+    }
+
+    /* Крафтовый лист для вырезок и бортового журнала */
+    .sheet-kraft {
+      background-color: var(--kraft);
+      background-image: radial-gradient(rgba(28, 20, 17, 0.05) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+
+    /* Рваный верхний край */
+    .torn-top {
+      clip-path: polygon(
+        0% 14px, 3% 4px, 7% 12px, 11% 2px, 16% 11px, 21% 3px, 26% 13px, 31% 5px,
+        36% 12px, 42% 2px, 47% 10px, 53% 4px, 58% 13px, 64% 3px, 70% 11px, 75% 2px,
+        81% 12px, 86% 4px, 91% 13px, 96% 3px, 100% 11px,
+        100% 100%, 0% 100%
+      );
+    }
+
+    /* Рваные верхний и нижний края */
+    .torn-both {
+      clip-path: polygon(
+        0% 10px, 4% 2px, 9% 9px, 15% 1px, 21% 10px, 27% 3px, 34% 9px, 40% 2px,
+        47% 11px, 54% 2px, 60% 9px, 67% 1px, 74% 10px, 81% 3px, 88% 11px, 94% 2px, 100% 9px,
+        100% calc(100% - 10px), 95% calc(100% - 2px), 89% calc(100% - 10px), 82% calc(100% - 3px),
+        75% calc(100% - 11px), 68% calc(100% - 2px), 61% calc(100% - 9px), 54% calc(100% - 1px),
+        47% calc(100% - 10px), 40% calc(100% - 3px), 33% calc(100% - 9px), 26% calc(100% - 2px),
+        19% calc(100% - 11px), 12% calc(100% - 2px), 6% calc(100% - 9px), 0% calc(100% - 3px)
+      );
+    }
+
+    /* Полоска малярного скотча */
+    .tape {
+      position: absolute;
+      width: 108px;
+      height: 26px;
+      background: rgba(235, 221, 188, 0.72);
+      border-left: 2px dashed rgba(28, 20, 17, 0.14);
+      border-right: 2px dashed rgba(28, 20, 17, 0.14);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Резиновый алый штамп */
+    .rubber-stamp {
+      border: 3px solid var(--stamp);
+      color: var(--stamp);
+      display: inline-block;
+      padding: 0.5rem 0.95rem;
+      font-family: 'PT Mono', monospace;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      background: rgba(243, 235, 216, 0.9);
+      box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 4px rgba(196, 36, 43, 0.42);
+    }
+
+    /* Кнопка в стиле театрального штампа */
+    .btn-poster {
+      background-color: var(--stamp);
+      color: #f9f3e8;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-poster:hover {
+      background-color: #a61c22;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px var(--ink);
+    }
+
+    .btn-poster:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    .btn-poster:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Вторичная бумажная кнопка */
+    .btn-paper {
+      background-color: var(--kraft);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .btn-paper:hover {
+      background-color: var(--paper);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px var(--ink);
+    }
+
+    /* Активная вкладка планеты */
+    .planet-tab-active {
+      background-color: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .planet-card {
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .planet-card.is-highlighted {
+      border-width: 3px;
+      transform: translateY(-2px);
+    }
+
+    /* Отрывной край электронного билета (перфорация) */
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed rgba(28, 20, 17, 0.45);
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: '';
+      position: absolute;
+      top: -11px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background-color: var(--bg-wine);
+      border: 2px solid var(--ink);
+    }
+
+    .ticket-perforation::before {
+      left: -12px;
+    }
+
+    .ticket-perforation::after {
+      right: -12px;
+    }
+
+    /* Поля ввода в стиле типографского бланка */
+    .zine-input {
+      width: 100%;
+      background-color: #fbf7ec;
+      border: 2px solid var(--ink);
+      padding: 0.7rem 0.85rem;
+      font-family: 'PT Sans', sans-serif;
+      font-size: 1rem;
+      color: var(--ink);
+      outline: none;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .zine-input:focus {
+      background-color: #ffffff;
+      box-shadow: 3px 3px 0px var(--ochre);
+    }
+
+    /* ПЕЧАТЬ И СОХРАНЕНИЕ БИЛЕТА В PDF: скрываем всё, кроме электронного билета */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+
+      header,
+      footer,
+      .paper-grain,
+      .tape,
+      main > section:not(#register),
+      #registerHeader,
+      #registrationFormWrap,
+      .no-print {
+        display: none !important;
+      }
+
+      #register {
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #ticketResult {
+        display: block !important;
+        box-shadow: none !important;
+        border: 2px solid #000000 !important;
+        background: #ffffff !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+      }
+
+      .ticket-perforation::before,
+      .ticket-perforation::after {
+        background-color: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ochre selection:text-ink">
+
+  <!-- Текстура бумаги -->
+  <svg class="paper-grain" aria-hidden="true">
+    <filter id="zineNoise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch"></feTurbulence>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#zineNoise)"></rect>
+  </svg>
+
+  <!-- =========================================================
+       1. ШАПКА САЙТА (ФИКСИРОВАННАЯ)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-wine/95 border-b-2 border-paper/20 text-paper">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-3">
+        <!-- Короткий логотип, чтобы ничего не обрезалось на узких экранах -->
+        <a href="#top" class="font-poster uppercase tracking-wider text-xl font-bold text-paper hover:text-ochre transition-colors shrink-0">
+          ЛЮДИПОЙ
+        </a>
+
+        <!-- Навигация (десктоп) -->
+        <nav class="hidden lg:flex items-center gap-5 font-mono text-xs uppercase tracking-wider text-paper/85" aria-label="Навигация по сайту">
+          <a href="#music" class="hover:text-ochre transition-colors py-1">01. Музыка</a>
+          <a href="#story" class="hover:text-ochre transition-colors py-1">02. О шоу</a>
+          <a href="#planets" class="hover:text-ochre transition-colors py-1">03. Планеты</a>
+          <a href="#heroes" class="hover:text-ochre transition-colors py-1">04. Герои</a>
+          <a href="#director" class="hover:text-ochre transition-colors py-1">05. Режиссёр</a>
+          <a href="#register" class="hover:text-ochre transition-colors py-1">06. Регистрация</a>
+        </nav>
+
+        <!-- Правая часть: кнопка регистрации и кнопка мобильного меню -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="#register"
+            class="font-mono text-xs uppercase font-bold tracking-wider bg-ochre text-ink px-3 py-2 border border-ink hover:bg-paper transition-colors"
+          >
+            Зарегистрироваться
+          </a>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="lg:hidden font-mono text-xs uppercase border border-paper/45 px-2.5 py-2 text-paper hover:border-ochre"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+          >
+            Меню
+          </button>
+        </div>
+      </div>
+
+      <!-- Выпадающее мобильное меню -->
+      <nav id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-paper/15 font-mono text-xs uppercase tracking-wider" aria-label="Мобильное меню">
+        <div class="grid grid-cols-2 gap-2">
+          <a href="#music" class="mobile-nav-link block py-2.5 px-2.5 bg-wineLight border border-paper/15 hover:border-ochre">01. Музыка</a>
+          <a href="#story" class="mobile-nav-link block py-2.5 px-2.5 bg-wineLight border border-paper/15 hover:border-ochre">02. О шоу</a>
+          <a href="#planets" class="mobile-nav-link block py-2.5 px-2.5 bg-wineLight border border-paper/15 hover:border-ochre">03. Планеты</a>
+          <a href="#heroes" class="mobile-nav-link block py-2.5 px-2.5 bg-wineLight border border-paper/15 hover:border-ochre">04. Герои</a>
+          <a href="#director" class="mobile-nav-link block py-2.5 px-2.5 bg-wineLight border border-paper/15 hover:border-ochre">05. Режиссёр</a>
+          <a href="#register" class="mobile-nav-link block py-2.5 px-2.5 bg-wineLight border border-paper/15 hover:border-ochre">06. Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- =========================================================
+         2. ГЛАВНЫЙ ЭКРАН (ТЕАТРАЛЬНАЯ АФИША)
+         ========================================================= -->
+    <section class="relative pt-8 pb-8 sm:pt-12 sm:pb-12 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto relative">
+        <div class="tape -top-3.5 left-8 -rotate-3"></div>
+        <div class="tape -top-3.5 right-8 rotate-3 hidden sm:block"></div>
+
+        <div class="sheet-paper p-6 sm:p-10 border-2 border-ink shadow-[8px_8px_0px_#1c1411] relative">
+          <!-- ДАТА И МЕСТО -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-ink font-mono text-xs sm:text-sm uppercase tracking-wider font-bold text-ink">
+            <span>17 ЯНВАРЯ · 18:00 · МОСКВА</span>
+            <span class="text-stamp">6+ · 50 МИНУТ</span>
+          </div>
+
+          <!-- Заголовок афиши -->
+          <h1 class="font-poster uppercase font-bold text-4xl sm:text-6xl leading-[0.95] tracking-tight text-ink">
+            ЛЮДИПОЙ:<br>
+            <span class="text-stamp">МАРШРУТ ПЕРЕСТРОЕН</span>
+          </h1>
+
+          <p class="mt-3 font-sans italic text-lg sm:text-2xl text-ink/85">
+            Космическое шоу-мюзикл
+          </p>
+
+          <!-- Красный резиновый штамп и главная кнопка -->
+          <div class="mt-8 pt-6 border-t border-dashed border-ink/35 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div>
+              <div class="rubber-stamp text-xs sm:text-sm leading-snug">
+                ВХОД БЕСПЛАТНЫЙ<br>
+                РЕГИСТРАЦИЯ ОБЯЗАТЕЛЬНА
+              </div>
+            </div>
+
+            <a
+              href="#register"
+              class="btn-poster inline-block text-center font-poster uppercase tracking-wider text-xl px-8 py-4 shrink-0"
+            >
+              ЗАРЕГИСТРИРОВАТЬСЯ
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. БЛОК АВТОРОВ ПЕСЕН (ВТОРОЙ БЛОК НА СТРАНИЦЕ)
+         ========================================================= -->
+    <section id="music" class="py-6 sm:py-10 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="sheet-paper border-y-4 border-ink px-6 py-9 sm:px-10 sm:py-12 text-center shadow-[0_8px_0_rgba(28,20,17,0.45)]">
+          <!-- АВТОРЫ ПЕСЕН (БЕЗ НАЗВАНИЙ ПЕСЕН И БЕЗ ЗАГОЛОВКА) -->
+          <ul class="font-mono uppercase font-bold text-2xl sm:text-4xl md:text-5xl tracking-wide text-ink divide-y divide-ink/20 max-w-xl mx-auto">
+            <li class="py-3 sm:py-4">IOWA</li>
+            <li class="py-3 sm:py-4">ЁЛКА</li>
+            <li class="py-3 sm:py-4">ЮТА</li>
+            <li class="py-3 sm:py-4">ДАРЬЯ ЧЕБОТАРЁВА</li>
+            <li class="py-3 sm:py-4">АЛЛА ПУГАЧЁВА</li>
+          </ul>
+
+          <!-- Малозаметная подпись внизу блока -->
+          <p class="mt-5 font-mono text-[10px] sm:text-[11px] text-ink/35 lowercase tracking-wider">
+            исполняются песни
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. БЛОК «О ШОУ» (ЗАВЯЗКА БЕЗ СПОЙЛЕРОВ ФИНАЛА)
+         ========================================================= -->
+    <section id="story" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto relative">
+        <div class="tape -top-3 right-12 rotate-2"></div>
+
+        <article class="sheet-kraft torn-both px-6 py-10 sm:px-12 sm:py-14 border-x-2 border-ink/20 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-5 border-b-2 border-ink/30 font-mono text-xs uppercase tracking-widest text-ink/75">
+            <span>Бортовой журнал · Запись №01</span>
+            <span class="text-stamp font-bold">Сигнал потерян</span>
+          </div>
+
+          <h2 class="font-poster uppercase text-3xl sm:text-4xl font-bold text-ink tracking-wide mb-4">
+            О шоу
+          </h2>
+
+          <p class="font-sans text-lg sm:text-xl leading-relaxed text-ink">
+            Два года назад пропал легендарный рок-певец Клэй Кэллоуэй — без его песен галактика потеряла свой ритм. Космический детектив Розита получает задание найти музыканта, но метеорит выводит из строя навигатор. В памяти корабля остаются лишь четыре планеты, где в последний раз ловили сигнал кумира: Войны, Радости, Любви и Отчаяния.
+          </p>
+
+          <div class="mt-6 pt-4 border-t border-dashed border-ink/40 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink/70 uppercase">
+            <span>Статус навигатора: повреждён</span>
+            <span>Точек на карте: 04</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. БЛОК «МАРШРУТ: 4 ПЛАНЕТЫ»
+         ========================================================= -->
+    <section id="planets" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-paper">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-ochre mb-2">
+              Координаты в памяти корабля
+            </p>
+            <h2 class="font-poster uppercase text-4xl sm:text-5xl font-bold tracking-wide leading-none">
+              Маршрут: 4 планеты
+            </h2>
+          </div>
+
+          <!-- Интерактивный переключатель планет -->
+          <div class="flex flex-wrap gap-2 font-mono text-xs" role="tablist" aria-label="Выбор планеты маршрута">
+            <button type="button" data-planet="01" class="planet-tab planet-tab-active px-3 py-2 border border-paper/45 uppercase font-bold transition-colors">01 Война</button>
+            <button type="button" data-planet="02" class="planet-tab px-3 py-2 border border-paper/45 text-paper hover:bg-paper/10 uppercase font-bold transition-colors">02 Радость</button>
+            <button type="button" data-planet="03" class="planet-tab px-3 py-2 border border-paper/45 text-paper hover:bg-paper/10 uppercase font-bold transition-colors">03 Любовь</button>
+            <button type="button" data-planet="04" class="planet-tab px-3 py-2 border border-paper/45 text-paper hover:bg-paper/10 uppercase font-bold transition-colors">04 Отчаяние</button>
+          </div>
+        </div>
+
+        <div class="relative space-y-5">
+          <div class="hidden md:block absolute left-8 top-6 bottom-6 border-l-2 border-dashed border-paper/35 pointer-events-none" aria-hidden="true"></div>
+
+          <!-- 01. Планета Войны -->
+          <div data-planet-card="01" class="planet-card is-highlighted sheet-paper border-2 border-ink p-5 sm:p-7 md:ml-16 relative shadow-[6px_6px_0px_#1c1411] cursor-pointer">
+            <div class="hidden md:flex items-center justify-center w-10 h-10 bg-planetWar text-paper font-mono font-bold text-sm border-2 border-ink absolute -left-[52px] top-6">
+              01
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 mb-3 border-b-2 border-planetWar">
+              <h3 class="font-poster uppercase text-2xl sm:text-3xl font-bold text-ink">
+                <span class="text-planetWar mr-2">01.</span>Планета Войны
+              </h3>
+              <span class="font-mono text-xs uppercase tracking-widest text-planetWar font-bold">
+                Сектор 01
+              </span>
+            </div>
+            <p class="font-sans text-base sm:text-lg leading-relaxed text-ink/90">
+              Красные прожекторы, пепел и резкий ритм.
+            </p>
+          </div>
+
+          <!-- 02. Планета Радости -->
+          <div data-planet-card="02" class="planet-card sheet-paper border-2 border-ink p-5 sm:p-7 md:ml-24 relative shadow-[6px_6px_0px_#1c1411] cursor-pointer">
+            <div class="hidden md:flex items-center justify-center w-10 h-10 bg-planetJoy text-ink font-mono font-bold text-sm border-2 border-ink absolute -left-[84px] top-6">
+              02
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 mb-3 border-b-2 border-planetJoy">
+              <h3 class="font-poster uppercase text-2xl sm:text-3xl font-bold text-ink">
+                <span class="text-planetJoy mr-2">02.</span>Планета Радости
+              </h3>
+              <span class="font-mono text-xs uppercase tracking-widest text-[#946212] font-bold">
+                Сектор 02
+              </span>
+            </div>
+            <p class="font-sans text-base sm:text-lg leading-relaxed text-ink/90">
+              Лёгкость, воздух, яркие краски и интерактив с залом.
+            </p>
+          </div>
+
+          <!-- 03. Планета Любви -->
+          <div data-planet-card="03" class="planet-card sheet-paper border-2 border-ink p-5 sm:p-7 md:ml-16 relative shadow-[6px_6px_0px_#1c1411] cursor-pointer">
+            <div class="hidden md:flex items-center justify-center w-10 h-10 bg-planetLove text-paper font-mono font-bold text-sm border-2 border-ink absolute -left-[52px] top-6">
+              03
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 mb-3 border-b-2 border-planetLove">
+              <h3 class="font-poster uppercase text-2xl sm:text-3xl font-bold text-ink">
+                <span class="text-planetLove mr-2">03.</span>Планета Любви
+              </h3>
+              <span class="font-mono text-xs uppercase tracking-widest text-planetLove font-bold">
+                Сектор 03
+              </span>
+            </div>
+            <p class="font-sans text-base sm:text-lg leading-relaxed text-ink/90">
+              Образы, свет и воспоминания.
+            </p>
+          </div>
+
+          <!-- 04. Планета Отчаяния -->
+          <div data-planet-card="04" class="planet-card sheet-paper border-2 border-ink p-5 sm:p-7 md:ml-24 relative shadow-[6px_6px_0px_#1c1411] cursor-pointer">
+            <div class="hidden md:flex items-center justify-center w-10 h-10 bg-planetDespair text-paper font-mono font-bold text-sm border-2 border-ink absolute -left-[84px] top-6">
+              04
+            </div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-3 mb-3 border-b-2 border-planetDespair">
+              <h3 class="font-poster uppercase text-2xl sm:text-3xl font-bold text-ink">
+                <span class="text-planetDespair mr-2">04.</span>Планета Отчаяния
+              </h3>
+              <span class="font-mono text-xs uppercase tracking-widest text-planetDespair font-bold">
+                Сектор 04
+              </span>
+            </div>
+            <p class="font-sans text-base sm:text-lg leading-relaxed text-ink/90">
+              Ледяная тишина, где скрывается главная тайна маршрута.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. БЛОК «ГЕРОИ»
+         ========================================================= -->
+    <section id="heroes" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-8 text-paper">
+          <p class="font-mono text-xs uppercase tracking-widest text-ochre mb-2">
+            Театральная программка
+          </p>
+          <h2 class="font-poster uppercase text-4xl sm:text-5xl font-bold tracking-wide leading-none">
+            Герои
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- Розита -->
+          <div class="sheet-paper border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411]">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/60 pb-2 mb-3 border-b border-dashed border-ink/40">
+              <span>01</span>
+              <span class="text-stamp font-bold uppercase">Главная героиня</span>
+            </div>
+            <h3 class="font-poster uppercase text-2xl font-bold text-ink">Розита</h3>
+            <p class="mt-2 font-sans text-base text-ink/85">Главная героиня, космический детектив</p>
+          </div>
+
+          <!-- Клэй Кэллоуэй -->
+          <div class="sheet-kraft border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411]">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/60 pb-2 mb-3 border-b border-dashed border-ink/40">
+              <span>02</span>
+              <span class="font-bold uppercase text-ink/75">В розыске</span>
+            </div>
+            <h3 class="font-poster uppercase text-2xl font-bold text-ink">Клэй Кэллоуэй</h3>
+            <p class="mt-2 font-sans text-base text-ink/85">Пропавший рок-певец</p>
+          </div>
+
+          <!-- Эш -->
+          <div class="sheet-paper border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411]">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/60 pb-2 mb-3 border-b border-dashed border-ink/40">
+              <span>03</span>
+              <span class="font-bold uppercase text-planetDespair">Планета Отчаяния</span>
+            </div>
+            <h3 class="font-poster uppercase text-2xl font-bold text-ink">Эш</h3>
+            <p class="mt-2 font-sans text-base text-ink/85">Бунтарка с Планеты Отчаяния</p>
+          </div>
+
+          <!-- Порша -->
+          <div class="sheet-kraft border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411]">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/60 pb-2 mb-3 border-b border-dashed border-ink/40">
+              <span>04</span>
+              <span class="font-bold uppercase text-[#946212]">Планета Радости</span>
+            </div>
+            <h3 class="font-poster uppercase text-2xl font-bold text-ink">Порша</h3>
+            <p class="mt-2 font-sans text-base text-ink/85">Голос и драйв Планеты Радости</p>
+          </div>
+
+          <!-- Джонни -->
+          <div class="sheet-paper border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411]">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/60 pb-2 mb-3 border-b border-dashed border-ink/40">
+              <span>05</span>
+              <span class="font-bold uppercase text-planetWar">Планета Войны</span>
+            </div>
+            <h3 class="font-poster uppercase text-2xl font-bold text-ink">Джонни</h3>
+            <p class="mt-2 font-sans text-base text-ink/85">Суровый герой с Планеты Войны</p>
+          </div>
+
+          <!-- Мина -->
+          <div class="sheet-kraft border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411]">
+            <div class="flex items-center justify-between font-mono text-xs text-ink/60 pb-2 mb-3 border-b border-dashed border-ink/40">
+              <span>06</span>
+              <span class="font-bold uppercase text-planetLove">Планета Любви</span>
+            </div>
+            <h3 class="font-poster uppercase text-2xl font-bold text-ink">Мина</h3>
+            <p class="mt-2 font-sans text-base text-ink/85">Хранительница воспоминаний с Планеты Любви</p>
+          </div>
+
+          <!-- Бортовой журнал -->
+          <div class="sm:col-span-2 lg:col-span-3 sheet-paper border-2 border-ink p-5 shadow-[5px_5px_0px_#1c1411] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs text-ink/60 uppercase">07 · СИСТЕМА КОРАБЛЯ</span>
+              <h3 class="font-poster uppercase text-2xl font-bold text-ink mt-1">Бортовой журнал</h3>
+            </div>
+            <p class="font-sans text-base sm:text-lg text-ink/85 sm:text-right">
+              Память и голос космического корабля
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. БЛОК «РЕЖИССЁР» (ТОЛЬКО РЕЖИССЁР-ПОСТАНОВЩИК)
+         ========================================================= -->
+    <section id="director" class="py-10 sm:py-14 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto">
+        <div class="sheet-paper border-2 border-ink p-6 sm:p-10 shadow-[8px_8px_0px_#1c1411] relative">
+          <div class="tape -top-3.5 left-1/2 -translate-x-1/2 rotate-1"></div>
+
+          <p class="font-mono text-xs uppercase tracking-widest text-stamp font-bold">
+            Режиссёр-постановщик
+          </p>
+          <h2 class="font-poster uppercase text-3xl sm:text-5xl font-bold text-ink mt-1">
+            Михаил Равилов
+          </h2>
+
+          <p class="mt-4 font-sans text-base sm:text-lg leading-relaxed text-ink/90 max-w-3xl">
+            Автор более пяти короткометражных фильмов, режиссёр мюзикла «4 Полушария», создатель кинофестиваля игрового кино «Камчатка».
+          </p>
+
+          <blockquote class="mt-6 p-4 sm:p-5 bg-kraft border-2 border-ink font-sans italic text-base sm:text-lg text-ink">
+            «Даже когда сломан навигатор и кажется, что маршрут потерян, музыка помогает снова услышать друг друга».
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. БЛОК «РЕГИСТРАЦИЯ И БИЛЕТ» (ВСТРОЕННАЯ ФОРМА)
+         ========================================================= -->
+    <section id="register" class="py-10 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+
+        <!-- Заголовок раздела -->
+        <div id="registerHeader" class="mb-7 text-paper">
+          <p class="font-mono text-xs uppercase tracking-widest text-ochre mb-2">
+            Вход бесплатный · Регистрация зрителей
+          </p>
+          <h2 class="font-poster uppercase text-4xl sm:text-5xl font-bold tracking-wide leading-none">
+            Оформить билет
+          </h2>
+        </div>
+
+        <!-- ФОРМА РЕГИСТРАЦИИ (БЛАНК ТЕАТРАЛЬНОЙ БРОНИ) -->
+        <div id="registrationFormWrap" class="sheet-paper border-2 border-ink p-6 sm:p-9 shadow-[8px_8px_0px_#1c1411] relative">
+          <div class="tape -top-3.5 left-10 -rotate-2"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-ink font-mono text-xs uppercase tracking-wider text-ink/80">
+            <span>Бланк бронирования</span>
+            <span class="font-bold text-ink">17 января · 18:00 · Москва</span>
+          </div>
+
+          <form id="bookingForm" novalidate class="space-y-5">
+            <!-- Поле 1: Имя и фамилия -->
+            <div>
+              <label for="mainGuestName" class="block font-mono text-xs uppercase font-bold tracking-wider text-ink mb-1.5">
+                Ваши имя и фамилия <span class="text-stamp">*</span>
+              </label>
+              <input
+                id="mainGuestName"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Например, Анна Соколова"
+                class="zine-input"
+              >
+            </div>
+
+            <!-- Поле 2: Электронная почта -->
+            <div>
+              <label for="guestEmail" class="block font-mono text-xs uppercase font-bold tracking-wider text-ink mb-1.5">
+                Ваша электронная почта <span class="text-stamp">*</span>
+              </label>
+              <input
+                id="guestEmail"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="name@example.com"
+                class="zine-input"
+              >
+              <p class="mt-1 font-mono text-xs text-ink/65">
+                Сюда придёт ваш билет
+              </p>
+            </div>
+
+            <!-- Поле 3: Телефон или Telegram -->
+            <div>
+              <label for="guestContact" class="block font-mono text-xs uppercase font-bold tracking-wider text-ink mb-1.5">
+                Телефон или Telegram для связи <span class="text-stamp">*</span>
+              </label>
+              <input
+                id="guestContact"
+                name="contact"
+                type="text"
+                required
+                placeholder="+7 (999) 123-45-67 или @username"
+                class="zine-input"
+              >
+            </div>
+
+            <!-- Поле 4: Счётчик количества зрителей (от 1 до 6) -->
+            <div class="pt-2">
+              <span class="block font-mono text-xs uppercase font-bold tracking-wider text-ink mb-2">
+                Количество зрителей (от 1 до 6)
+              </span>
+              <div class="inline-flex items-center border-2 border-ink bg-kraft">
+                <button
+                  id="decreaseCountBtn"
+                  type="button"
+                  aria-label="Уменьшить количество зрителей"
+                  class="w-12 h-12 font-mono text-2xl font-bold text-ink hover:bg-paper border-r-2 border-ink transition-colors"
+                >
+                  −
+                </button>
+                <span
+                  id="guestCountDisplay"
+                  class="w-16 text-center font-mono text-xl font-bold text-ink select-none"
+                  aria-live="polite"
+                >
+                  1
+                </span>
+                <button
+                  id="increaseCountBtn"
+                  type="button"
+                  aria-label="Увеличить количество зрителей"
+                  class="w-12 h-12 font-mono text-2xl font-bold text-ink hover:bg-paper border-l-2 border-ink transition-colors"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Поле 5: Динамический контейнер для имён дополнительных гостей -->
+            <div id="extraGuestsWrap" class="hidden pt-2 space-y-4 border-t border-dashed border-ink/40">
+              <p class="font-mono text-xs uppercase tracking-wider text-stamp font-bold">
+                Укажите имя и фамилию каждого дополнительного гостя:
+              </p>
+              <div id="extraGuestsFields" class="space-y-4"></div>
+            </div>
+
+            <!-- Сообщение об ошибке валидации -->
+            <div
+              id="formError"
+              role="alert"
+              class="hidden p-3.5 border-2 border-stamp bg-stamp/10 font-mono text-xs sm:text-sm text-stamp font-bold"
+            ></div>
+
+            <!-- Примечание о рассадке -->
+            <p class="p-3.5 bg-kraft/75 border border-ink/30 font-sans text-sm text-ink/85 leading-relaxed">
+              Рассадка в зале свободная — номера мест не указываются. Билет сразу появится на экране и продублируется на вашу почту.
+            </p>
+
+            <!-- Кнопка отправки -->
+            <div class="pt-1">
+              <button
+                id="submitBtn"
+                type="submit"
+                class="btn-poster w-full font-poster uppercase tracking-wider text-2xl py-4"
+              >
+                ПОЛУЧИТЬ БИЛЕТ
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- =========================================================
+             ЭЛЕКТРОННЫЙ БИЛЕТ (ПОКАЗЫВАЕТСЯ ПОСЛЕ ОТПРАВКИ ФОРМЫ)
+             ========================================================= -->
+        <div id="ticketResult" class="hidden sheet-paper border-2 border-ink shadow-[8px_8px_0px_#1c1411] overflow-hidden">
+          <!-- Верхняя часть билета -->
+          <div class="p-6 sm:p-9">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b-2 border-ink">
+              <span class="font-mono text-xs uppercase tracking-widest text-ink/75">
+                Электронный билет
+              </span>
+              <span class="font-mono text-sm sm:text-base font-bold text-stamp border-2 border-stamp px-2.5 py-0.5">
+                № <span id="ticketNumberOut">LP-1701-0000</span>
+              </span>
+            </div>
+
+            <h3 class="font-poster uppercase text-3xl sm:text-5xl font-bold text-ink leading-none">
+              ЛЮДИПОЙ: <span class="text-stamp">МАРШРУТ ПЕРЕСТРОЕН</span>
+            </h3>
+            <p class="mt-1.5 font-sans italic text-base sm:text-lg text-ink/80">
+              Космическое шоу-мюзикл
+            </p>
+
+            <!-- Дата, время, город, возраст (без номеров мест) -->
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 border-2 border-ink bg-kraft/50 font-mono text-center">
+              <div class="p-3 border-b-2 sm:border-b-0 border-r-2 border-ink/25">
+                <span class="block text-[10px] uppercase text-ink/60">Дата</span>
+                <span id="ticketDateOut" class="block text-sm sm:text-base font-bold text-ink mt-0.5">17 января</span>
+              </div>
+              <div class="p-3 border-b-2 sm:border-b-0 sm:border-r-2 border-ink/25">
+                <span class="block text-[10px] uppercase text-ink/60">Время</span>
+                <span id="ticketTimeOut" class="block text-sm sm:text-base font-bold text-ink mt-0.5">18:00</span>
+              </div>
+              <div class="p-3 border-r-2 border-ink/25">
+                <span class="block text-[10px] uppercase text-ink/60">Город</span>
+                <span id="ticketPlaceOut" class="block text-sm sm:text-base font-bold text-ink mt-0.5">Москва</span>
+              </div>
+              <div class="p-3">
+                <span class="block text-[10px] uppercase text-ink/60">Показ</span>
+                <span id="ticketMetaOut" class="block text-sm sm:text-base font-bold text-stamp mt-0.5">6+ · 50 мин</span>
+              </div>
+            </div>
+
+            <!-- Пометка о свободном входе и рассадке -->
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-2 font-mono text-xs uppercase tracking-wider text-ink font-bold">
+              <span>Вход бесплатный · Свободная рассадка</span>
+              <span id="ticketCountOut">Зрителей: 1</span>
+            </div>
+          </div>
+
+          <!-- Линия отрыва (перфорация) -->
+          <div class="ticket-perforation px-6 sm:px-9 py-6 bg-kraft/45">
+            <p class="font-mono text-xs uppercase tracking-widest text-ink/70 mb-3 font-bold">
+              Зарегистрированные зрители:
+            </p>
+            <ol id="ticketGuestsList" class="list-decimal list-inside space-y-1.5 font-sans text-base sm:text-lg font-bold text-ink"></ol>
+
+            <!-- Статус отправки копии на почту -->
+            <div id="ticketEmailStatus" class="mt-5 p-3.5 border border-ink/35 bg-paper font-mono text-xs sm:text-sm text-ink leading-relaxed"></div>
+
+            <!-- Контакты на билете -->
+            <div class="mt-4 pt-4 border-t border-dashed border-ink/35 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-ink/75">
+              <span>Организатор: +7 (909) 983-73-29</span>
+              <span>ravilovmihail355@gmail.com</span>
+            </div>
+
+            <!-- Кнопки действий (скрываются при печати) -->
+            <div class="no-print mt-6 flex flex-col sm:flex-row gap-3">
+              <button
+                id="printTicketBtn"
+                type="button"
+                class="btn-poster flex-1 font-poster uppercase tracking-wider text-lg py-3.5 px-5"
+              >
+                РАСПЕЧАТАТЬ / СОХРАНИТЬ PDF
+              </button>
+              <button
+                id="newTicketBtn"
+                type="button"
+                class="btn-paper font-mono uppercase text-xs sm:text-sm font-bold tracking-wider py-3.5 px-5"
+              >
+                ОФОРМИТЬ ЕЩЁ БИЛЕТ
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       9. ПОДВАЛ (КОНТАКТЫ)
+       ========================================================= -->
+  <footer id="contacts" class="mt-8 bg-[#1f090b] text-paper border-t-4 border-ochre torn-top pt-14 pb-12 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start pb-8 border-b border-paper/20">
+        <div class="md:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-widest text-ochre mb-2">
+            Космическое шоу-мюзикл
+          </p>
+          <h2 class="font-poster uppercase text-3xl sm:text-4xl font-bold leading-tight">
+            ЛюдиПой: Маршрут перестроен
+          </h2>
+          <p class="mt-3 font-mono text-sm text-paper/85">
+            17 января · 18:00 · Москва · 6+ · 50 минут
+          </p>
+        </div>
+
+        <!-- КОНТАКТЫ -->
+        <div class="md:col-span-5 md:border-l md:border-paper/20 md:pl-8">
+          <p class="font-mono text-xs uppercase tracking-widest text-ochre mb-3">
+            Контакты
+          </p>
+          <div class="space-y-3 font-mono text-sm sm:text-base">
+            <div>
+              <span class="block text-xs uppercase text-paper/55 mb-0.5">Телефон</span>
+              <a href="tel:+79099837329" class="text-paper hover:text-ochre underline underline-offset-4 transition-colors">
+                +7 (909) 983-73-29
+              </a>
+            </div>
+            <div>
+              <span class="block text-xs uppercase text-paper/55 mb-0.5">Почта</span>
+              <a href="mailto:ravilovmihail355@gmail.com" class="text-paper hover:text-ochre underline underline-offset-4 break-all transition-colors">
+                ravilovmihail355@gmail.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-paper/55 uppercase">
+        <span>ЛюдиПой: Маршрут перестроен</span>
+        <span>Вход бесплатный по регистрации</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       СКРИПТЫ: НАСТРОЙКИ ПОКАЗА, МЕНЮ, ПЛАНЕТЫ, ФОРМА И БИЛЕТ
+       ========================================================= -->
+  <script>
+    // <!-- НАСТРОЙКИ ПОКАЗА И ПОЧТЫ -->
+    // Меняйте дату, время, площадку или контакты здесь — они автоматически обновятся в билете и письмах.
+    const EVENT_CONFIG = {
+      title: 'ЛюдиПой: Маршрут перестроен', // Название мюзикла
+      date: '17 января',                     // Дата показа
+      time: '18:00',                         // Время начала
+      place: 'Москва',                       // Город / площадка
+      age: '6+',                             // Возрастное ограничение
+      duration: '50 минут',                  // Длительность
+      organizerEmail: 'ravilovmihail355@gmail.com', // Почта организатора для заявок
+      organizerPhone: '+7 (909) 983-73-29'   // Телефон организатора
+    };
+
+    (function () {
+      // ---------------------------------------------------------
+      // 1. МОБИЛЬНОЕ МЕНЮ
+      // ---------------------------------------------------------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+          mobileMenuBtn.textContent = isHidden ? 'Меню' : 'Закрыть';
+        });
+
+        mobileNavLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.textContent = 'Меню';
+          });
+        });
+      }
+
+      // ---------------------------------------------------------
+      // 2. ИНТЕРАКТИВНЫЙ ПЕРЕКЛЮЧАТЕЛЬ ПЛАНЕТ
+      // ---------------------------------------------------------
+      const planetTabs = document.querySelectorAll('.planet-tab');
+      const planetCards = document.querySelectorAll('[data-planet-card]');
+
+      function selectPlanet(planetId, shouldScroll) {
+        planetTabs.forEach(function (tab) {
+          const isActive = tab.getAttribute('data-planet') === planetId;
+          tab.classList.toggle('planet-tab-active', isActive);
+          tab.classList.toggle('text-paper', !isActive);
+        });
+
+        planetCards.forEach(function (card) {
+          const isMatch = card.getAttribute('data-planet-card') === planetId;
+          card.classList.toggle('is-highlighted', isMatch);
+          if (isMatch && shouldScroll) {
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        });
+      }
+
+      planetTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          selectPlanet(tab.getAttribute('data-planet'), true);
+        });
+      });
+
+      planetCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          selectPlanet(card.getAttribute('data-planet-card'), false);
+        });
+      });
+
+      // ---------------------------------------------------------
+      // 3. ФОРМА РЕГИСТРАЦИИ, ДИНАМИЧЕСКИЕ ГОСТИ И БИЛЕТ
+      // ---------------------------------------------------------
+      const bookingForm = document.getElementById('bookingForm');
+      const registrationFormWrap = document.getElementById('registrationFormWrap');
+      const ticketResult = document.getElementById('ticketResult');
+      const formError = document.getElementById('formError');
+      const submitBtn = document.getElementById('submitBtn');
+
+      const mainGuestNameInput = document.getElementById('mainGuestName');
+      const guestEmailInput = document.getElementById('guestEmail');
+      const guestContactInput = document.getElementById('guestContact');
+
+      const decreaseCountBtn = document.getElementById('decreaseCountBtn');
+      const increaseCountBtn = document.getElementById('increaseCountBtn');
+      const guestCountDisplay = document.getElementById('guestCountDisplay');
+      const extraGuestsWrap = document.getElementById('extraGuestsWrap');
+      const extraGuestsFields = document.getElementById('extraGuestsFields');
+
+      const ticketNumberOut = document.getElementById('ticketNumberOut');
+      const ticketDateOut = document.getElementById('ticketDateOut');
+      const ticketTimeOut = document.getElementById('ticketTimeOut');
+      const ticketPlaceOut = document.getElementById('ticketPlaceOut');
+      const ticketMetaOut = document.getElementById('ticketMetaOut');
+      const ticketCountOut = document.getElementById('ticketCountOut');
+      const ticketGuestsList = document.getElementById('ticketGuestsList');
+      const ticketEmailStatus = document.getElementById('ticketEmailStatus');
+      const printTicketBtn = document.getElementById('printTicketBtn');
+      const newTicketBtn = document.getElementById('newTicketBtn');
+
+      const MIN_GUESTS = 1;
+      const MAX_GUESTS = 6;
+      let guestCount = 1;
+
+      // Хранилище введённых имён дополнительных гостей, чтобы они не стирались при изменении счётчика
+      const savedExtraGuests = {};
+
+      function renderExtraGuestInputs() {
+        // Сначала сохраняем текущие значения из уже существующих полей
+        const existingInputs = extraGuestsFields.querySelectorAll('input[data-guest-index]');
+        existingInputs.forEach(function (inp) {
+          savedExtraGuests[inp.getAttribute('data-guest-index')] = inp.value;
+        });
+
+        extraGuestsFields.innerHTML = '';
+
+        if (guestCount <= 1) {
+          extraGuestsWrap.classList.add('hidden');
+          return;
+        }
+
+        extraGuestsWrap.classList.remove('hidden');
+
+        for (let i = 2; i <= guestCount; i++) {
+          const wrapper = document.createElement('div');
+
+          const label = document.createElement('label');
+          label.setAttribute('for', 'extraGuest_' + i);
+          label.className = 'block font-mono text-xs uppercase font-bold tracking-wider text-ink mb-1.5';
+          label.innerHTML = 'Гость ' + i + ' — имя и фамилия <span class="text-stamp">*</span>';
+
+          const input = document.createElement('input');
+          input.id = 'extraGuest_' + i;
+          input.type = 'text';
+          input.required = true;
+          input.setAttribute('data-guest-index', String(i));
+          input.placeholder = 'Имя и фамилия гостя ' + i;
+          input.className = 'zine-input';
+          input.value = savedExtraGuests[String(i)] || '';
+
+          input.addEventListener('input', function () {
+            savedExtraGuests[String(i)] = input.value;
+          });
+
+          wrapper.appendChild(label);
+          wrapper.appendChild(input);
+          extraGuestsFields.appendChild(wrapper);
+        }
+      }
+
+      function updateCount(newCount) {
+        guestCount = Math.max(MIN_GUESTS, Math.min(MAX_GUESTS, newCount));
+        guestCountDisplay.textContent = String(guestCount);
+        decreaseCountBtn.disabled = guestCount <= MIN_GUESTS;
+        increaseCountBtn.disabled = guestCount >= MAX_GUESTS;
+        decreaseCountBtn.classList.toggle('opacity-40', guestCount <= MIN_GUESTS);
+        increaseCountBtn.classList.toggle('opacity-40', guestCount >= MAX_GUESTS);
+        renderExtraGuestInputs();
+      }
+
+      decreaseCountBtn.addEventListener('click', function () {
+        updateCount(guestCount - 1);
+      });
+
+      increaseCountBtn.addEventListener('click', function () {
+        updateCount(guestCount + 1);
+      });
+
+      // Инициализация состояния кнопок счётчика
+      updateCount(1);
+
+      function showError(message) {
+        formError.textContent = message;
+        formError.classList.remove('hidden');
+      }
+
+      function hideError() {
+        formError.textContent = '';
+        formError.classList.add('hidden');
+      }
+
+      function generateTicketNumber() {
+        const randomFour = Math.floor(1000 + Math.random() * 9000);
+        return 'LP-1701-' + randomFour;
+      }
+
+      function isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function buildAutoresponseText(ticketNumber, guests) {
+        const numberedGuests = guests.map(function (name, idx) {
+          return (idx + 1) + '. ' + name;
+        }).join('\n');
+
+        return [
+          'БИЛЕТ НА МЮЗИКЛ «' + EVENT_CONFIG.title.toUpperCase() + '»',
+          '========================================',
+          'Номер билета: ' + ticketNumber,
+          'Дата: ' + EVENT_CONFIG.date,
+          'Время: ' + EVENT_CONFIG.time,
+          'Место: ' + EVENT_CONFIG.place + ' (Рассадка свободная, вход бесплатный)',
+          'Возраст: ' + EVENT_CONFIG.age + ' · Длительность: ' + EVENT_CONFIG.duration,
+          '',
+          'Зарегистрированные зрители (' + guests.length + '):',
+          numberedGuests,
+          '',
+          'Покажите этот билет на входе с экрана телефона или в распечатанном виде.',
+          'Контакты организатора: ' + EVENT_CONFIG.organizerPhone + ', ' + EVENT_CONFIG.organizerEmail
+        ].join('\n');
+      }
+
+      function showElectronicTicket(ticketNumber, guests, userEmail, emailDelivered) {
+        ticketNumberOut.textContent = ticketNumber;
+        ticketDateOut.textContent = EVENT_CONFIG.date;
+        ticketTimeOut.textContent = EVENT_CONFIG.time;
+        ticketPlaceOut.textContent = EVENT_CONFIG.place;
+        ticketMetaOut.textContent = EVENT_CONFIG.age + ' · ' + EVENT_CONFIG.duration;
+        ticketCountOut.textContent = 'Зрителей: ' + guests.length;
+
+        ticketGuestsList.innerHTML = '';
+        guests.forEach(function (guestName) {
+          const li = document.createElement('li');
+          li.textContent = guestName;
+          ticketGuestsList.appendChild(li);
+        });
+
+        if (emailDelivered) {
+          ticketEmailStatus.textContent =
+            'Копия билета отправлена на почту ' + userEmail + ' (если письма нет во «Входящих», проверьте папку «Спам»). Сохраните билет или сделайте скриншот.';
+        } else {
+          ticketEmailStatus.textContent =
+            'Ваш билет готов — сохраните его через кнопку печати/PDF или сделайте скриншот. Автоматическая отправка писем на ' + userEmail + ' заработает сразу после публикации сайта на GitHub Pages или Neocities.';
+        }
+
+        registrationFormWrap.classList.add('hidden');
+        ticketResult.classList.remove('hidden');
+        ticketResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      bookingForm.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        hideError();
+
+        const mainName = mainGuestNameInput.value.trim();
+        const email = guestEmailInput.value.trim();
+        const contact = guestContactInput.value.trim();
+
+        if (!mainName) {
+          showError('Пожалуйста, укажите ваши имя и фамилию.');
+          mainGuestNameInput.focus();
+          return;
+        }
+
+        if (!email || !isValidEmail(email)) {
+          showError('Пожалуйста, введите корректную электронную почту — на неё придёт копия билета.');
+          guestEmailInput.focus();
+          return;
+        }
+
+        if (!contact) {
+          showError('Пожалуйста, укажите телефон или Telegram для связи.');
+          guestContactInput.focus();
+          return;
+        }
+
+        // Собираем список всех зрителей и проверяем поля дополнительных гостей
+        const guests = [mainName];
+        if (guestCount > 1) {
+          const extraInputs = extraGuestsFields.querySelectorAll('input[data-guest-index]');
+          for (let i = 0; i < extraInputs.length; i++) {
+            const val = extraInputs[i].value.trim();
+            if (!val) {
+              const num = extraInputs[i].getAttribute('data-guest-index');
+              showError('Пожалуйста, укажите имя и фамилию для гостя ' + num + '.');
+              extraInputs[i].focus();
+              return;
+            }
+            guests.push(val);
+          }
+        }
+
+        const ticketNumber = generateTicketNumber();
+        const autoresponseText = buildAutoresponseText(ticketNumber, guests);
+        const numberedGuestsString = guests.map(function (name, idx) {
+          return (idx + 1) + '. ' + name;
+        }).join(', ');
+
+        const payload = {
+          name: mainName,
+          email: email,
+          Контакт: contact,
+          Количество_зрителей: String(guests.length),
+          Список_зрителей: numberedGuestsString,
+          Номер_билета: ticketNumber,
+          _subject: 'Новая регистрация (' + guests.length + ' чел.) — ЛюдиПой',
+          _autoresponse: autoresponseText,
+          _template: 'table',
+          _captcha: 'false'
+        };
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'ОФОРМЛЯЕМ БИЛЕТ...';
+
+        let emailDelivered = false;
+
+        try {
+          const response = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(EVENT_CONFIG.organizerEmail), {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+
+          if (response.ok) {
+            emailDelivered = true;
+          }
+        } catch (err) {
+          // В песочнице предпросмотра внешние запросы могут блокироваться — всё равно показываем билет
+          emailDelivered = false;
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'ПОЛУЧИТЬ БИЛЕТ';
+          showElectronicTicket(ticketNumber, guests, email, emailDelivered);
+        }
+      });
+
+      // Кнопка печати / сохранения в PDF
+      printTicketBtn.addEventListener('click', function () {
+        window.print();
+      });
+
+      // Кнопка оформления нового билета
+      newTicketBtn.addEventListener('click', function () {
+        bookingForm.reset();
+        Object.keys(savedExtraGuests).forEach(function (key) {
+          delete savedExtraGuests[key];
+        });
+        hideError();
+        updateCount(1);
+        ticketResult.classList.add('hidden');
+        registrationFormWrap.classList.remove('hidden');
+        registrationFormWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+</body>
+</html>
